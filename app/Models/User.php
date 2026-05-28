@@ -19,10 +19,25 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'nama',
         'name',
         'email',
+        'username',
         'password',
+        'hp',
+        'alamat',
+        'role',
     ];
+
+    public function getNameAttribute(): ?string
+    {
+        return $this->attributes['nama'] ?? null;
+    }
+
+    public function setNameAttribute(string $value): void
+    {
+        $this->attributes['nama'] = $value;
+    }
 
     /**
      * The attributes that should be hidden for serialization.
